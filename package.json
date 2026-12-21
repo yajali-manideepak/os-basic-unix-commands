@@ -1,0 +1,9 @@
+{
+  "name": "os-basic-unix-commands",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "sh src/commands.sh",
+    "test": "sh src/components/test.sh"
+  }
+}
