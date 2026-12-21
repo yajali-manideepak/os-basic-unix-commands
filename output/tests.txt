@@ -1,0 +1,10 @@
+PASS Print the working directory
+PASS Rename the copy
+PASS Compare files before appending
+PASS Detect the added fifth line
+PASS Find the first matching line
+PASS Find the second matching line
+PASS Count five lines, ten words and 74 bytes
+PASS Count two copies of the same line
+PASS Extract and count the first word
+PASS Clean up the practice directory only

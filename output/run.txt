@@ -1,0 +1,103 @@
+System and user information
+
+$ uname -s
+Linux
+
+$ date
+Mon Dec 21 15:37:30 IST 2026
+
+$ whoami
+agent
+
+$ who
+
+$ pwd
+/tmp/tmp.d6Mjh7syx7
+
+Files and directories
+
+$ mkdir lab
+
+$ cd lab
+
+$ touch notes.txt
+
+$ ls -l
+total 0
+-rw-r--r-- 1 agent agent 0 Dec 21 15:37 notes.txt
+
+$ cat > notes.txt <<EOF
+UNIX files
+CPU scheduling
+UNIX processes
+EOF
+
+$ echo "CPU scheduling" >> notes.txt
+
+$ cat notes.txt
+UNIX files
+CPU scheduling
+UNIX processes
+CPU scheduling
+
+$ cp notes.txt copy.txt
+
+$ mv copy.txt backup.txt
+
+$ ls
+backup.txt
+notes.txt
+
+$ cmp notes.txt backup.txt
+The copy is identical.
+
+$ echo "Memory management" >> notes.txt
+
+$ diff backup.txt notes.txt
+4a5
+> Memory management
+
+Searching, counting and sorting
+
+$ grep -n UNIX notes.txt
+1:UNIX files
+3:UNIX processes
+
+$ head -n 2 notes.txt
+UNIX files
+CPU scheduling
+
+$ tail -n 2 notes.txt
+CPU scheduling
+Memory management
+
+$ wc notes.txt
+ 5 10 74 notes.txt
+
+$ sort notes.txt
+CPU scheduling
+CPU scheduling
+Memory management
+UNIX files
+UNIX processes
+
+$ sort notes.txt | uniq -c
+      2 CPU scheduling
+      1 Memory management
+      1 UNIX files
+      1 UNIX processes
+
+$ cut -d ' ' -f 1 notes.txt | sort | uniq -c
+      2 CPU
+      1 Memory
+      2 UNIX
+
+Cleanup
+
+$ rm backup.txt notes.txt
+
+$ cd ..
+
+$ rmdir lab
+
+$ ls -A
