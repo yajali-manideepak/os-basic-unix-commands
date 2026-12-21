@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practicing Basic UNIX Commands</title>
+<style>
+body{margin:3rem auto;padding:0 1rem;max-width:54rem;font:16px/1.5 system-ui;color:#152738}
+h1{font-size:clamp(1.5rem,5vw,2.3rem);line-height:1.2;margin:0 0 1rem}
+h2{font-size:1.25rem;margin:2rem 0 .5rem}
+pre{color:#f1f6fc;background:#101b29;border-radius:8px;padding:1rem;font:15px/1.45 monospace;overflow:auto}
+a,small{color:#096265} small{font-weight:700;letter-spacing:.07em}
+</style>
+<main>
+<small>OPERATING SYSTEMS LAB</small>
+<h1>Practicing Basic UNIX Commands</h1>
+<a href="#run">Terminal output</a> &nbsp; <a href="#tests">Local checks</a>
+<h2 id="run">Terminal output</h2>
+<pre>System and user information
+
+$ uname -s
+Linux
+
+$ date
+Mon Dec 21 15:37:30 IST 2026
+
+$ whoami
+agent
+
+$ who
+
+$ pwd
+/tmp/tmp.d6Mjh7syx7
+
+Files and directories
+
+$ mkdir lab
+
+$ cd lab
+
+$ touch notes.txt
+
+$ ls -l
+total 0
+-rw-r--r-- 1 agent agent 0 Dec 21 15:37 notes.txt
+
+$ cat &gt; notes.txt &lt;&lt;EOF
+UNIX files
+CPU scheduling
+UNIX processes
+EOF
+
+$ echo &quot;CPU scheduling&quot; &gt;&gt; notes.txt
+
+$ cat notes.txt
+UNIX files
+CPU scheduling
+UNIX processes
+CPU scheduling
+
+$ cp notes.txt copy.txt
+
+$ mv copy.txt backup.txt
+
+$ ls
+backup.txt
+notes.txt
+
+$ cmp notes.txt backup.txt
+The copy is identical.
+
+$ echo &quot;Memory management&quot; &gt;&gt; notes.txt
+
+$ diff backup.txt notes.txt
+4a5
+&gt; Memory management
+
+Searching, counting and sorting
+
+$ grep -n UNIX notes.txt
+1:UNIX files
+3:UNIX processes
+
+$ head -n 2 notes.txt
+UNIX files
+CPU scheduling
+
+$ tail -n 2 notes.txt
+CPU scheduling
+Memory management
+
+$ wc notes.txt
+ 5 10 74 notes.txt
+
+$ sort notes.txt
+CPU scheduling
+CPU scheduling
+Memory management
+UNIX files
+UNIX processes
+
+$ sort notes.txt | uniq -c
+      2 CPU scheduling
+      1 Memory management
+      1 UNIX files
+      1 UNIX processes
+
+$ cut -d &#x27; &#x27; -f 1 notes.txt | sort | uniq -c
+      2 CPU
+      1 Memory
+      2 UNIX
+
+Cleanup
+
+$ rm backup.txt notes.txt
+
+$ cd ..
+
+$ rmdir lab
+
+$ ls -A</pre>
+<h2 id="tests">Local checks</h2>
+<pre>PASS Print the working directory
+PASS Rename the copy
+PASS Compare files before appending
+PASS Detect the added fifth line
+PASS Find the first matching line
+PASS Find the second matching line
+PASS Count five lines, ten words and 74 bytes
+PASS Count two copies of the same line
+PASS Extract and count the first word
+PASS Clean up the practice directory only</pre>
+</main>
+</html>
